@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="th" data-theme="dark">
+<html lang="th" data-theme="light">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -18,6 +18,8 @@
     <meta name="theme-color" content="#070913">
     <!-- Main Style -->
     <link rel="stylesheet" href="style.css">
+    <!-- Liquid Glass Patch -->
+    <link rel="stylesheet" href="liquid-glass.css">
 </head>
 <body>
     <!-- Authentication Overlay (Access Code & Nickname) -->
@@ -115,7 +117,7 @@
                 <i class="fa-solid fa-xmark"></i>
             </button>
             <div class="sidebar-brand">
-                <div class="logo-icon">
+                <div class="logo-icon lg-four-petal">
                     <i class="fa-solid fa-graduation-cap"></i>
                 </div>
                 <h2>Study Table</h2>
@@ -194,7 +196,7 @@
                 </button>
                 <div class="header-welcome">
                     <h1 id="greeting-title">สวัสดีตอนบ่าย, ยินดีต้อนรับ! 👋</h1>
-                    <p id="header-date">วันพฤหัสบดีที่ 21 พฤษภาคม 2026 | สัปดาห์ปัจจุบัน: <strong class="text-accent-B">ตาราง B</strong></p>
+                    <p id="header-date">วันพฤหัสบดีที่ 21 พฤษภาคม 2026 | สัปดาห์ปัจจุบัน: <strong class="text-accent-B">ตาราง B</strong> <span class="lg-kit-pill">✨ Liquid Glass v2.6</span></p>
                 </div>
                 <div class="header-actions">
                     <!-- Update Timetable Button (Sync Latest Schedule) -->
@@ -215,15 +217,55 @@
                         <span><span class="banner-label">ขณะนี้ใช้งาน: </span><strong>ตาราง B</strong></span>
                     </div>
 
-                    <!-- Theme Toggle -->
-                    <button class="icon-btn theme-toggle-btn" id="theme-toggle" title="สลับธีม มืด/สว่าง">
-                        <i class="fa-solid fa-moon"></i>
-                    </button>
+                    <!-- Animated Day/Night Theme Switch -->
+                    <label class="lg-daynight-switch" id="theme-toggle-label" title="สลับธีม กลางวัน/กลางคืน">
+                        <input type="checkbox" id="theme-toggle" aria-label="สลับธีม กลางวัน/กลางคืน">
+                        <span class="lg-daynight-slider">
+                            <span class="lg-daynight-stars">
+                                <span class="lg-star s1"></span>
+                                <span class="lg-star s2"></span>
+                                <span class="lg-star s3"></span>
+                            </span>
+                            <span class="lg-daynight-clouds">
+                                <span class="lg-cloud c1"></span>
+                                <span class="lg-cloud c2"></span>
+                            </span>
+                            <span class="lg-daynight-orb">
+                                <span class="lg-crater cr1"></span>
+                                <span class="lg-crater cr2"></span>
+                                <span class="lg-crater cr3"></span>
+                            </span>
+                        </span>
+                    </label>
                 </div>
             </header>
 
             <!-- VIEW 1: DASHBOARD -->
             <section class="content-view active" id="view-dashboard">
+                <!-- Liquid Glass Pastel Bento Quick Tiles -->
+                <div class="lg-bento-row">
+                    <div class="lg-bento-tile lg-tile-lavender" onclick="app.switchView('timetable')">
+                        <div class="lg-clay-icon"><i class="fa-solid fa-calendar-week"></i></div>
+                        <div class="lg-bento-value" id="bento-active-week">ตาราง A</div>
+                        <div class="lg-bento-label">สัปดาห์ปัจจุบัน</div>
+                    </div>
+                    <div class="lg-bento-tile lg-tile-sky" onclick="app.switchView('timetable')">
+                        <div class="lg-clay-icon"><i class="fa-solid fa-book-open"></i></div>
+                        <div class="lg-bento-value" id="bento-today-classes">0 วิชา</div>
+                        <div class="lg-bento-label">คาบเรียนวันนี้</div>
+                    </div>
+                    <div class="lg-bento-tile lg-tile-mint" onclick="app.switchView('tasks')">
+                        <div class="lg-clay-icon"><i class="fa-solid fa-list-check"></i></div>
+                        <div class="lg-bento-value" id="bento-pending-tasks">0 งาน</div>
+                        <div class="lg-bento-label">งานที่ค้างอยู่</div>
+                    </div>
+                    <div class="lg-bento-tile lg-tile-peach" onclick="app.switchView('pomodoro')">
+                        <div class="lg-clay-icon"><i class="fa-solid fa-stopwatch"></i></div>
+                        <div class="lg-bento-value" id="bento-focus-sessions">0 รอบ</div>
+                        <div class="lg-bento-label">โฟกัสวันนี้</div>
+                    </div>
+                </div>
+
                 <div class="dashboard-grid">
                     <!-- Left Section: Welcome banner & daily schedule -->
                     <div class="dashboard-left">
@@ -261,6 +303,37 @@
 
                     <!-- Right Section: To-dos & Pomodoro Mini & Analytics Mini -->
                     <div class="dashboard-right">
+                        <!-- Liquid Glass Multi-Color Progress Ring -->
+                        <div class="card lg-ring-card">
+                            <div class="card-header">
+                                <h3><i class="fa-solid fa-chart-pie"></i> ความคืบหน้าวันนี้</h3>
+                            </div>
+                            <div class="lg-ring-body">
+                                <div class="lg-ring-wrapper">
+                                    <svg class="lg-ring-svg" viewBox="0 0 130 130">
+                                        <defs>
+                                            <linearGradient id="lg-multicolor-ring-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                                <stop offset="0%" stop-color="#5CE1E6" />
+                                                <stop offset="35%" stop-color="#9D7BF2" />
+                                                <stop offset="70%" stop-color="#F46B8B" />
+                                                <stop offset="100%" stop-color="#F7C948" />
+                                            </linearGradient>
+                                        </defs>
+                                        <circle class="lg-ring-track" cx="65" cy="65" r="56"></circle>
+                                        <circle class="lg-ring-progress" id="lg-ring-progress-circle" cx="65" cy="65" r="56"></circle>
+                                    </svg>
+                                    <div class="lg-ring-center">
+                                        <div class="lg-ring-number" id="lg-ring-number">0</div>
+                                        <div class="lg-ring-sub" id="lg-ring-sub">คาบเรียนวันนี้</div>
+                                    </div>
+                                </div>
+                                <div class="lg-ring-legend">
+                                    <span class="lg-ring-pill" id="lg-ring-classroom">ห้อง ม.2/3</span>
+                                    <span class="lg-ring-pill" id="lg-ring-week-pill">สัปดาห์ A</span>
+                                </div>
+                            </div>
+                        </div>
+
                         <!-- Quick Focus Widget -->
                         <div class="card mini-focus-card">
                             <div class="card-header">

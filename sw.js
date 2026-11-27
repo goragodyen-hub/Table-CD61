@@ -1,8 +1,9 @@
-const CACHE_NAME = 'study-table-cache-v2';
+const CACHE_NAME = 'study-table-cache-v7';
 const ASSETS = [
   './',
   './index.html',
   './style.css',
+  './liquid-glass.css',
   './app.js',
   './time-table.png',
   './manifest.json'
@@ -34,32 +35,24 @@ self.addEventListener('activate', (e) => {
   );
 });
 
-// Fetch Event - Stale-while-revalidate strategy (High performance & robust fallback)
+// Fetch Event - Network-first strategy with cache fallback for instant updates
 self.addEventListener('fetch', (e) => {
   // Only handle local GET requests
   if (e.request.method !== 'GET' || !e.request.url.startsWith(self.location.origin)) {
     return;
   }
-  
+
   e.respondWith(
-    caches.match(e.request).then((cachedResponse) => {
-      // If found in cache, return cached response and fetch fresh in background
-      if (cachedResponse) {
-        fetch(e.request)
-          .then((networkResponse) => {
-            if (networkResponse.status === 200) {
-              caches.open(CACHE_NAME).then((cache) => {
-                cache.put(e.request, networkResponse);
-              });
-            }
-          })
-          .catch((err) => console.log('[Service Worker] Background sync failed:', err.message));
-          
-        return cachedResponse;
-      }
-      
-      // If not in cache, fetch from network directly (this naturally throws or rejects if offline, letting browser handle it)
-      return fetch(e.request);
-    })
+    fetch(e.request)
+      .then((networkResponse) => {
+        if (networkResponse && networkResponse.status === 200) {
+          const responseClone = networkResponse.clone();
+          caches.open(CACHE_NAME).then((cache) => {
+            cache.put(e.request, responseClone);
+          });
+        }
+        return networkResponse;
+      })
+      .catch(() => caches.match(e.request))
   );
 });

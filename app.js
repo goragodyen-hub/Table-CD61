@@ -51,7 +51,7 @@ class StudyTableApp {
             viewing_week: 'A',
             auto_week_switch: true,
             last_week_monday: '',
-            theme: 'dark',
+            theme: 'light',
             settings: {
             },
             syncQueue: [],
@@ -101,12 +101,21 @@ class StudyTableApp {
         }
 
         // Auto update timetable when new deployment/version is published
-        const CURRENT_TIMETABLE_VERSION = '2026_term2_oct22_v1';
+        const CURRENT_TIMETABLE_VERSION = '2026_term2_nov27_v3';
         const savedVersion = localStorage.getItem('study_table_timetable_version');
         if (savedVersion !== CURRENT_TIMETABLE_VERSION) {
             console.log(`[Timetable] New timetable version detected (${CURRENT_TIMETABLE_VERSION}). Auto-syncing timetable...`);
             this.updateTimetableToLatest(null, false);
             localStorage.setItem('study_table_timetable_version', CURRENT_TIMETABLE_VERSION);
+        }
+
+        // Remove legacy Friday 8th period (15:00-15:50) from any cached/synced state
+        if (!localStorage.getItem('study_table_fri8_removed_v1')) {
+            const stripFri8 = (list) => (list || []).filter(s => !(parseInt(s.day) === 5 && s.startTime === '15:00'));
+            this.state.timetable_A = stripFri8(this.state.timetable_A);
+            this.state.timetable_B = stripFri8(this.state.timetable_B);
+            this.saveState();
+            localStorage.setItem('study_table_fri8_removed_v1', 'true');
         }
 
         this.setupDOMReferences();
@@ -436,8 +445,11 @@ class StudyTableApp {
                                             if (t.week === 'A') slotsA.push(slot);
                                             else slotsB.push(slot);
                                         });
-                                        this.state.timetable_A = slotsA;
-                                        this.state.timetable_B = slotsB;
+                                        this.state.timetable_A = slotsA.filter(s => !(parseInt(s.day) === 5 && s.startTime === '15:00'));
+                                        this.state.timetable_B = slotsB.filter(s => !(parseInt(s.day) === 5 && s.startTime === '15:00'));
+                                        if (this.state.timetable_A.length !== slotsA.length || this.state.timetable_B.length !== slotsB.length) {
+                                            this.uploadTimetableToSupabase(profileUUID);
+                                        }
                                     } else {
                                         // Fallback to defaults if no timetables in Supabase
                                         this.loadMockData(classroom);
@@ -827,7 +839,6 @@ class StudyTableApp {
             { id: 'a_fri_5', week: 'A', name: 'ประวัติศาสตร์ 4', room: '1043', teacher: 'อ.นนทพร', day: 5, startTime: '12:30', endTime: '13:20', color: 'var(--color-amber)' },
             { id: 'a_fri_6', week: 'A', name: 'วิทยาศาสตร์เพิ่มเติม 4', room: 'โสตฯ 1-2', teacher: 'คณะครู', day: 5, startTime: '13:20', endTime: '14:10', color: 'var(--color-emerald)' },
             { id: 'a_fri_7', week: 'A', name: 'วิทยาศาสตร์เพิ่มเติม 4', room: 'โสตฯ 1-2', teacher: 'คณะครู', day: 5, startTime: '14:10', endTime: '15:00', color: 'var(--color-emerald)' },
-            { id: 'a_fri_8', week: 'A', name: 'วิทยาศาสตร์เพิ่มเติม 4', room: 'โสตฯ 1-2', teacher: 'คณะครู', day: 5, startTime: '15:00', endTime: '15:50', color: 'var(--color-emerald)' },
         ];
 
         const baseB_2_1 = [
@@ -866,7 +877,6 @@ class StudyTableApp {
             { id: 'b_fri_5', week: 'B', name: 'คณิตศาสตร์เสริม 4', room: '1043, 1042', teacher: 'อ.สุนทรีย์, อ.อรทัย', day: 5, startTime: '12:30', endTime: '13:20', color: 'var(--color-purple)' },
             { id: 'b_fri_6', week: 'B', name: 'วิทยาศาสตร์เพิ่มเติม 4', room: 'โสตฯ 1-2', teacher: 'คณะครู', day: 5, startTime: '13:20', endTime: '14:10', color: 'var(--color-emerald)' },
             { id: 'b_fri_7', week: 'B', name: 'วิทยาศาสตร์เพิ่มเติม 4', room: 'โสตฯ 1-2', teacher: 'คณะครู', day: 5, startTime: '14:10', endTime: '15:00', color: 'var(--color-emerald)' },
-            { id: 'b_fri_8', week: 'B', name: 'วิทยาศาสตร์เพิ่มเติม 4', room: 'โสตฯ 1-2', teacher: 'คณะครู', day: 5, startTime: '15:00', endTime: '15:50', color: 'var(--color-emerald)' },
         ];
 
         const baseA_2_2 = [
@@ -905,7 +915,6 @@ class StudyTableApp {
             { id: 'a_fri_5', week: 'A', name: 'ลูกเสือ 2', room: 'ห้องอาหารนักเรียน', teacher: 'คณะครู', day: 5, startTime: '12:30', endTime: '13:20', color: 'var(--color-amber)' },
             { id: 'a_fri_6', week: 'A', name: 'วิทยาศาสตร์เพิ่มเติม 4', room: 'โสตฯ 1-2', teacher: 'คณะครู', day: 5, startTime: '13:20', endTime: '14:10', color: 'var(--color-emerald)' },
             { id: 'a_fri_7', week: 'A', name: 'วิทยาศาสตร์เพิ่มเติม 4', room: 'โสตฯ 1-2', teacher: 'คณะครู', day: 5, startTime: '14:10', endTime: '15:00', color: 'var(--color-emerald)' },
-            { id: 'a_fri_8', week: 'A', name: 'วิทยาศาสตร์เพิ่มเติม 4', room: 'โสตฯ 1-2', teacher: 'คณะครู', day: 5, startTime: '15:00', endTime: '15:50', color: 'var(--color-emerald)' },
         ];
 
         const baseB_2_2 = [
@@ -944,7 +953,6 @@ class StudyTableApp {
             { id: 'b_fri_5', week: 'B', name: 'สังคมศึกษาพื้นฐาน 4 (ภูมิศาสตร์)', room: '1042', teacher: 'อ.ฐิติรัตน์', day: 5, startTime: '12:30', endTime: '13:20', color: 'var(--color-amber)' },
             { id: 'b_fri_6', week: 'B', name: 'วิทยาศาสตร์เพิ่มเติม 4', room: 'โสตฯ 1-2', teacher: 'คณะครู', day: 5, startTime: '13:20', endTime: '14:10', color: 'var(--color-emerald)' },
             { id: 'b_fri_7', week: 'B', name: 'วิทยาศาสตร์เพิ่มเติม 4', room: 'โสตฯ 1-2', teacher: 'คณะครู', day: 5, startTime: '14:10', endTime: '15:00', color: 'var(--color-emerald)' },
-            { id: 'b_fri_8', week: 'B', name: 'วิทยาศาสตร์เพิ่มเติม 4', room: 'โสตฯ 1-2', teacher: 'คณะครู', day: 5, startTime: '15:00', endTime: '15:50', color: 'var(--color-emerald)' },
         ];
 
         const baseA_2_3 = [
@@ -983,7 +991,6 @@ class StudyTableApp {
             { id: 'a_fri_5', week: 'A', name: 'สังคมศึกษาพื้นฐาน 4 (ภูมิศาสตร์)', room: '1032', teacher: 'อ.ฐิติรัตน์', day: 5, startTime: '12:30', endTime: '13:20', color: 'var(--color-amber)' },
             { id: 'a_fri_6', week: 'A', name: 'วิทยาศาสตร์เพิ่มเติม 4', room: 'โสตฯ 1-2', teacher: 'คณะครู', day: 5, startTime: '13:20', endTime: '14:10', color: 'var(--color-emerald)' },
             { id: 'a_fri_7', week: 'A', name: 'วิทยาศาสตร์เพิ่มเติม 4', room: 'โสตฯ 1-2', teacher: 'คณะครู', day: 5, startTime: '14:10', endTime: '15:00', color: 'var(--color-emerald)' },
-            { id: 'a_fri_8', week: 'A', name: 'วิทยาศาสตร์เพิ่มเติม 4', room: 'โสตฯ 1-2', teacher: 'คณะครู', day: 5, startTime: '15:00', endTime: '15:50', color: 'var(--color-emerald)' },
         ];
 
         const baseB_2_3 = [
@@ -1022,7 +1029,6 @@ class StudyTableApp {
             { id: 'b_fri_5', week: 'B', name: 'ภาษาไทยพื้นฐาน 4', room: '1032', teacher: 'อ.คมสันต์', day: 5, startTime: '12:30', endTime: '13:20', color: 'var(--color-rose)' },
             { id: 'b_fri_6', week: 'B', name: 'วิทยาศาสตร์เพิ่มเติม 4', room: 'โสตฯ 1-2', teacher: 'คณะครู', day: 5, startTime: '13:20', endTime: '14:10', color: 'var(--color-emerald)' },
             { id: 'b_fri_7', week: 'B', name: 'วิทยาศาสตร์เพิ่มเติม 4', room: 'โสตฯ 1-2', teacher: 'คณะครู', day: 5, startTime: '14:10', endTime: '15:00', color: 'var(--color-emerald)' },
-            { id: 'b_fri_8', week: 'B', name: 'วิทยาศาสตร์เพิ่มเติม 4', room: 'โสตฯ 1-2', teacher: 'คณะครู', day: 5, startTime: '15:00', endTime: '15:50', color: 'var(--color-emerald)' },
         ];
 
         // Select timetable based on classroom
@@ -1295,12 +1301,19 @@ class StudyTableApp {
                 this.closeMobileSidebar();
             });
         }
-        // Theme toggling
-        this.themeToggleBtn.addEventListener('click', () => {
-            this.state.theme = this.state.theme === 'dark' ? 'light' : 'dark';
-            this.applyTheme();
-            this.saveState();
-        });
+        // Theme toggling (supports both checkbox Day/Night switch and button)
+        if (this.themeToggleBtn) {
+            const eventType = this.themeToggleBtn.type === 'checkbox' ? 'change' : 'click';
+            this.themeToggleBtn.addEventListener(eventType, () => {
+                if (this.themeToggleBtn.type === 'checkbox') {
+                    this.state.theme = this.themeToggleBtn.checked ? 'dark' : 'light';
+                } else {
+                    this.state.theme = this.state.theme === 'dark' ? 'light' : 'dark';
+                }
+                this.applyTheme();
+                this.saveState();
+            });
+        }
         // Sidebar week toggle shortcut
         this.sidebarToggleWeekBtn.addEventListener('click', () => {
             this.toggleActiveWeek();
@@ -1517,13 +1530,26 @@ class StudyTableApp {
     }
     applyTheme() {
         document.documentElement.setAttribute('data-theme', this.state.theme);
+        if (!this.themeToggleBtn) return;
+
+        if (this.themeToggleBtn.type === 'checkbox') {
+            this.themeToggleBtn.checked = (this.state.theme === 'dark');
+            const label = document.getElementById('theme-toggle-label');
+            if (label) {
+                label.setAttribute('title', this.state.theme === 'light' ? 'สลับเป็นโหมดกลางคืน' : 'สลับเป็นโหมดกลางวัน');
+            }
+            return;
+        }
+
         const icon = this.themeToggleBtn.querySelector('i');
-        if (this.state.theme === 'light') {
-            icon.className = 'fa-solid fa-sun';
-            this.themeToggleBtn.setAttribute('title', 'สลับเป็นธีมมืด');
-        } else {
-            icon.className = 'fa-solid fa-moon';
-            this.themeToggleBtn.setAttribute('title', 'สลับเป็นธีมสว่าง');
+        if (icon) {
+            if (this.state.theme === 'light') {
+                icon.className = 'fa-solid fa-sun';
+                this.themeToggleBtn.setAttribute('title', 'สลับเป็นธีมมืด');
+            } else {
+                icon.className = 'fa-solid fa-moon';
+                this.themeToggleBtn.setAttribute('title', 'สลับเป็นธีมสว่าง');
+            }
         }
     }
     openMobileSidebar() {
@@ -1614,7 +1640,7 @@ class StudyTableApp {
         const thaiDate = now.toLocaleDateString('th-TH', options);
         
         if (this.headerDate) {
-            this.headerDate.innerHTML = `${thaiDate} | สัปดาห์ปัจจุบัน: <strong class="text-accent-${this.state.active_week}">ตาราง ${this.state.active_week}</strong>`;
+            this.headerDate.innerHTML = `${thaiDate} | สัปดาห์ปัจจุบัน: <strong class="text-accent-${this.state.active_week}">ตาราง ${this.state.active_week}</strong> <span class="lg-kit-pill">✨ Liquid Glass v2.6</span>`;
         }
     }
     renderAll() {
@@ -1691,12 +1717,13 @@ class StudyTableApp {
         }
 
         // Set counts
+        const pendingTasksCount = this.state.tasks.filter(t => !t.completed).length;
         document.getElementById('dash-class-count').textContent = todayClasses.length;
         if (document.getElementById('dash-task-count')) {
-            const pendingTasks = this.state.tasks.filter(t => !t.completed).length;
-            document.getElementById('dash-task-count').textContent = pendingTasks;
+            document.getElementById('dash-task-count').textContent = pendingTasksCount;
         }
         document.getElementById('dash-today-schedule-label').textContent = `ตาราง ${this.state.active_week}`;
+        this.updateLiquidGlassWidgets(todayClasses, pendingTasksCount);
         // Render today classes list
         const todayClassesContainer = document.getElementById('today-classes-container');
         todayClassesContainer.innerHTML = '';
@@ -1761,6 +1788,42 @@ class StudyTableApp {
         }
         // Render mini analytics SVG
         this.renderMiniChart();
+    }
+    updateLiquidGlassWidgets(todayClasses, pendingTasksCount) {
+        const bentoWeek = document.getElementById('bento-active-week');
+        const bentoClasses = document.getElementById('bento-today-classes');
+        const bentoTasks = document.getElementById('bento-pending-tasks');
+        const bentoFocus = document.getElementById('bento-focus-sessions');
+        const ringNum = document.getElementById('lg-ring-number');
+        const ringClassroom = document.getElementById('lg-ring-classroom');
+        const ringWeekPill = document.getElementById('lg-ring-week-pill');
+        const ringCircle = document.getElementById('lg-ring-progress-circle');
+
+        if (bentoWeek) bentoWeek.textContent = `ตาราง ${this.state.active_week}`;
+        if (bentoClasses) bentoClasses.textContent = `${todayClasses.length} วิชา`;
+        if (bentoTasks) bentoTasks.textContent = `${pendingTasksCount} งาน`;
+        if (bentoFocus) bentoFocus.textContent = `${(this.state.pomodoro && this.state.pomodoro.sessions) || 0} รอบ`;
+
+        const classroom = (this.state.profile && this.state.profile.classroom) ? this.state.profile.classroom : 'ม.2/3';
+        if (ringNum) ringNum.textContent = todayClasses.length;
+        if (ringClassroom) ringClassroom.textContent = `ห้อง ${classroom}`;
+        if (ringWeekPill) ringWeekPill.textContent = `สัปดาห์ ${this.state.active_week}`;
+
+        if (ringCircle) {
+            const circumference = 2 * Math.PI * 56; // 351.86
+            const now = new Date();
+            const nowMins = now.getHours() * 60 + now.getMinutes();
+            let ratio = 0;
+            if (todayClasses.length > 0) {
+                const completedCount = todayClasses.filter(slot => {
+                    const [eh, em] = (slot.endTime || '00:00').split(':').map(Number);
+                    return (eh * 60 + em) <= nowMins;
+                }).length;
+                ratio = Math.max(0.15, completedCount / todayClasses.length);
+            }
+            ringCircle.style.strokeDasharray = circumference.toFixed(2);
+            ringCircle.style.strokeDashoffset = (circumference * (1 - ratio)).toFixed(2);
+        }
     }
     // ----------------------------------------------------
     // TIMETABLE VIEW
