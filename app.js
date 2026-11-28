@@ -101,7 +101,7 @@ class StudyTableApp {
         }
 
         // Auto update timetable when new deployment/version is published
-        const CURRENT_TIMETABLE_VERSION = '2026_term2_nov27_v3';
+        const CURRENT_TIMETABLE_VERSION = '2026_term2_nov28_v4';
         const savedVersion = localStorage.getItem('study_table_timetable_version');
         if (savedVersion !== CURRENT_TIMETABLE_VERSION) {
             console.log(`[Timetable] New timetable version detected (${CURRENT_TIMETABLE_VERSION}). Auto-syncing timetable...`);
@@ -958,11 +958,11 @@ class StudyTableApp {
         const baseA_2_3 = [
             { id: 'a_mon_1', week: 'A', name: 'ภาษาอังกฤษพื้นฐาน 4', room: '1043, 1042, 1032, 1023', teacher: 'คณะครู', day: 1, startTime: '08:00', endTime: '08:50', color: 'var(--color-blue)' },
             { id: 'a_mon_2', week: 'A', name: 'ภาษาอังกฤษพื้นฐาน 4', room: '1043, 1042, 1032, 1023', teacher: 'คณะครู', day: 1, startTime: '08:50', endTime: '09:40', color: 'var(--color-blue)' },
-            { id: 'a_mon_3', week: 'A', name: 'สุขศึกษาพื้นฐาน 4', room: '1032, 1032', teacher: 'อ.วิทวัส, อ.จงกร', day: 1, startTime: '09:50', endTime: '10:40', color: 'var(--color-violet)' },
+            { id: 'a_mon_3', week: 'A', name: 'แนะแนว 2', room: '1032', teacher: 'อ.อุมาพร', day: 1, startTime: '09:50', endTime: '10:40', color: 'var(--color-blue)' },
             { id: 'a_mon_4', week: 'A', name: 'ภาษาไทยพื้นฐาน 4', room: '1032', teacher: 'อ.ปิยนุช', day: 1, startTime: '10:40', endTime: '11:30', color: 'var(--color-rose)' },
-            { id: 'a_mon_5', week: 'A', name: 'คณิตศาสตร์พื้นฐาน 4', room: '1032, 1032', teacher: 'อ.สุนทรีย์, อ.อรทัย', day: 1, startTime: '12:30', endTime: '13:20', color: 'var(--color-purple)' },
+            { id: 'a_mon_5', week: 'A', name: 'คณิตศาสตร์พื้นฐาน 4', room: '1032, 1033', teacher: 'อ.สุนทรีย์, อ.อรทัย', day: 1, startTime: '12:30', endTime: '13:20', color: 'var(--color-purple)' },
             { id: 'a_mon_6', week: 'A', name: 'สังคมศึกษาพื้นฐาน 4 (ภูมิศาสตร์)', room: '1032', teacher: 'อ.ฐิติรัตน์', day: 1, startTime: '13:20', endTime: '14:10', color: 'var(--color-amber)' },
-            { id: 'a_mon_7', week: 'A', name: 'แนะแนว 2', room: '1032', teacher: 'อ.อุมาพร', day: 1, startTime: '14:10', endTime: '15:00', color: 'var(--color-blue)' },
+            { id: 'a_mon_7', week: 'A', name: 'สุขศึกษาพื้นฐาน 4', room: '1032', teacher: 'อ.วิทวัส', day: 1, startTime: '14:10', endTime: '15:00', color: 'var(--color-violet)' },
             { id: 'a_tue_1', week: 'A', name: 'วิทยาการคำนวณ 2', room: 'คอม 1-2, คอม 1-2', teacher: 'อ.ปริญญา, อ.สุรทัศน์', day: 2, startTime: '08:00', endTime: '08:50', color: 'var(--color-violet)' },
             { id: 'a_tue_2', week: 'A', name: 'วิทยาการคำนวณ 2', room: 'คอม 1-2, คอม 1-2', teacher: 'อ.ปริญญา, อ.สุรทัศน์', day: 2, startTime: '08:50', endTime: '09:40', color: 'var(--color-violet)' },
             { id: 'a_tue_3', week: 'A', name: 'ทักษะการใช้ภาษาอังกฤษ 4', room: '1032', teacher: 'อ.Liberty', day: 2, startTime: '09:50', endTime: '10:40', color: 'var(--color-blue)' },
@@ -1008,15 +1008,15 @@ class StudyTableApp {
             { id: 'b_tue_5', week: 'B', name: 'ภาษาไทยพื้นฐาน 4', room: '1032', teacher: 'อ.คมสันต์', day: 2, startTime: '12:30', endTime: '13:20', color: 'var(--color-rose)' },
             { id: 'b_tue_6', week: 'B', name: 'วิทยาการคำนวณ 2', room: 'คอม 1-2, คอม 1-2', teacher: 'อ.ปริญญา, อ.สุรทัศน์', day: 2, startTime: '13:20', endTime: '14:10', color: 'var(--color-violet)' },
             { id: 'b_tue_7', week: 'B', name: 'วิทยาการคำนวณ 2', room: 'คอม 1-2, คอม 1-2', teacher: 'อ.ปริญญา, อ.สุรทัศน์', day: 2, startTime: '14:10', endTime: '15:00', color: 'var(--color-violet)' },
-            { id: 'b_wed_1', week: 'B', name: 'แนะแนว 2', room: '1032', teacher: 'อ.อุมาพร', day: 3, startTime: '08:00', endTime: '08:50', color: 'var(--color-blue)' },
+            { id: 'b_wed_1', week: 'B', name: 'สุขศึกษาพื้นฐาน 4', room: '1032', teacher: 'อ.วิทวัส', day: 3, startTime: '08:00', endTime: '08:50', color: 'var(--color-violet)' },
             { id: 'b_wed_2', week: 'B', name: 'สังคมศึกษาพื้นฐาน 4 (พระพุทธ)', room: '1032', teacher: 'อ.ทรงพิสุทธิ์', day: 3, startTime: '08:50', endTime: '09:40', color: 'var(--color-amber)' },
             { id: 'b_wed_3', week: 'B', name: 'วิทยาศาสตร์พื้นฐาน 3', room: 'Lab ฟิสิกส์, Lab ฟิสิกส์', teacher: 'อ.พนิกาญจน์, อ.ณัฐนรี', day: 3, startTime: '09:50', endTime: '10:40', color: 'var(--color-emerald)' },
             { id: 'b_wed_4', week: 'B', name: 'วิทยาศาสตร์พื้นฐาน 3', room: 'Lab ฟิสิกส์, Lab ฟิสิกส์', teacher: 'อ.พนิกาญจน์, อ.ณัฐนรี', day: 3, startTime: '10:40', endTime: '11:30', color: 'var(--color-emerald)' },
             { id: 'b_wed_5', week: 'B', name: 'ประวัติศาสตร์ 4', room: '1032', teacher: 'อ.นนทพร', day: 3, startTime: '12:30', endTime: '13:20', color: 'var(--color-amber)' },
             { id: 'b_wed_6', week: 'B', name: 'ภาษาจีนเบื้องต้น 4', room: '1032, 1032, 1032', teacher: 'อ.ธนิษฐา, อ.Jiaqi, อ.Shenglan', day: 3, startTime: '13:20', endTime: '14:10', color: 'var(--color-blue)' },
             { id: 'b_wed_7', week: 'B', name: 'ภาษาจีนเบื้องต้น 4', room: '1032, 1032, 1032', teacher: 'อ.ธนิษฐา, อ.Jiaqi, อ.Shenglan', day: 3, startTime: '14:10', endTime: '15:00', color: 'var(--color-blue)' },
-            { id: 'b_thu_1', week: 'B', name: 'สุขศึกษาพื้นฐาน 4', room: '1032, 1032', teacher: 'อ.วิทวัส, อ.จงกร', day: 4, startTime: '08:00', endTime: '08:50', color: 'var(--color-violet)' },
-            { id: 'b_thu_2', week: 'B', name: 'คณิตศาสตร์พื้นฐาน 4', room: '1032, 1013', teacher: 'อ.สุนทรีย์, อ.อรทัย', day: 4, startTime: '08:50', endTime: '09:40', color: 'var(--color-purple)' },
+            { id: 'b_thu_1', week: 'B', name: 'คณิตศาสตร์พื้นฐาน 4', room: '1032, 1013', teacher: 'อ.สุนทรีย์, อ.อรทัย', day: 4, startTime: '08:00', endTime: '08:50', color: 'var(--color-purple)' },
+            { id: 'b_thu_2', week: 'B', name: 'แนะแนว 2', room: '1032', teacher: 'อ.อุมาพร', day: 4, startTime: '08:50', endTime: '09:40', color: 'var(--color-blue)' },
             { id: 'b_thu_3', week: 'B', name: 'ภาษาอังกฤษพื้นฐาน 4', room: '1043, 1042, 1032, 1023', teacher: 'คณะครู', day: 4, startTime: '09:50', endTime: '10:40', color: 'var(--color-blue)' },
             { id: 'b_thu_4', week: 'B', name: 'ภาษาอังกฤษพื้นฐาน 4', room: '1043, 1042, 1032, 1023', teacher: 'คณะครู', day: 4, startTime: '10:40', endTime: '11:30', color: 'var(--color-blue)' },
             { id: 'b_thu_5', week: 'B', name: 'ทักษะพื้นฐานอาชีพ 4', room: '1032, 1033', teacher: 'อ.วิณฑิศา, อ.จิรภา', day: 4, startTime: '12:30', endTime: '13:20', color: 'var(--color-violet)' },
