@@ -1640,7 +1640,7 @@ class StudyTableApp {
         const thaiDate = now.toLocaleDateString('th-TH', options);
         
         if (this.headerDate) {
-            this.headerDate.innerHTML = `${thaiDate} | สัปดาห์ปัจจุบัน: <strong class="text-accent-${this.state.active_week}">ตาราง ${this.state.active_week}</strong> <span class="lg-kit-pill">✨ Liquid Glass v2.6</span>`;
+            this.headerDate.innerHTML = `${thaiDate} | สัปดาห์ปัจจุบัน: <strong class="text-accent-${this.state.active_week}">ตาราง ${this.state.active_week}</strong> <span class="lg-kit-pill">✨ Soft 3D Clay v2.7</span>`;
         }
     }
     renderAll() {
