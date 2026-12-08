@@ -779,3 +779,36 @@
 [data-theme="dark"] .auth-card .form-input::placeholder {
     color: #9E8E87 !important;
 }
+
+/* --------------------------------------------------------------------------
+   11. EXAM SCHEDULE TABLE (SOFT 3D CLAY)
+   -------------------------------------------------------------------------- */
+[data-theme="light"] .exam-table thead th {
+    background: rgba(242, 184, 159, 0.35);
+    color: #3D3535;
+}
+
+[data-theme="light"] .exam-day {
+    background: rgba(199, 216, 232, 0.42) !important;
+    color: #3D3535;
+}
+
+[data-theme="light"] .exam-break {
+    background: rgba(247, 215, 148, 0.28) !important;
+    color: #5C5252;
+}
+
+[data-theme="dark"] .exam-table thead th {
+    background: rgba(232, 159, 132, 0.16);
+    color: #FAF2EB;
+}
+
+[data-theme="dark"] .exam-day {
+    background: rgba(126, 160, 191, 0.16) !important;
+    color: #FAF2EB;
+}
+
+[data-theme="dark"] .exam-break {
+    background: rgba(255, 255, 255, 0.04) !important;
+    color: #D4C5BE;
+}

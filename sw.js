@@ -1,4 +1,4 @@
-const CACHE_NAME = 'study-table-cache-v9';
+const CACHE_NAME = 'study-table-cache-v10';
 const ASSETS = [
   './',
   './index.html',
